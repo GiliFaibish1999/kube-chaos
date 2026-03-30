@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-taint
+  namespace: java-html-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-taint
+  template:
+    metadata:
+      labels:
+        app: nginx-taint
+    spec:
+      tolerations:
+        - key: "special"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      containers:
+        - name: nginx
+          image: nginx
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

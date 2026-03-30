@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+<head>
+  <title>Welcome to Hogwarts</title>
+</head>
+<body>
+
+  <!-- Witch Hat -->
+  <div id="crown"></div>
+  <div id="brim"><div></div></div>
+  <div id="yellow"></div>
+  <p style="font-size:50px;margin:0.5px;">&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;</p>
+  <br>
+  <h1 data-text="&#9820 Welcome to Hogwarts &#9820" style="margin:0.1px;">&#9820 Welcome to Hogwarts &#9820</h1>
+  <br>
+
+  <p style="font-size:50px;margin:0.5px;">&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;</p>
+  <a href="/login"><button class="button button1">Login</button></a>
+  <br>
+  <a href="/signup"><button class="button button1">Signup</button></a>
+  <br>
+
+  <style>
+  body {
+    background: radial-gradient(#e4cfb5ff, #897154ff);
+    display: grid;
+    place-items: center;
+    place-content: center;
+    grid-template-rows: 140px 50px;
+  }
+  div {
+    background: #30383F;
+  }
+  #crown {
+    border-left: 54px solid #fade98ff;
+    border-right: 54px solid #fade98ff;
+    border-bottom: 120px solid #30383F;
+    border-radius: 350%;
+  }
+  #brim, #brim > div {
+    height: 75px;
+    width: 270px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  #brim > div{
+    border: 30px solid #556D7F;
+    translate: -10px -45px;
+  }
+  #yellow {
+    width: 30px;
+    height: 20px;
+    background: #FBD038;
+    position: relative;
+    top: 98px;
+    translate: 0px -140px;
+    border-radius: 5px;
+  }
+  .button {
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 26px;
+    font-family: "bold", fantasy;
+    margin: 4px 4px;
+    transition-duration: 0.4s;
+    cursor: pointer;
+  }
+
+  .button1 {
+    background-color: white; 
+    color: #4f04aaff; 
+    border: 2px solid #4f04aaff;
+  }
+
+  .button1:hover {
+    background-color: #6217adff;
+    color: white;
+  }
+
+  h1 {
+    color: #6f3b9dff;
+    position: relative;
+    font-size: 140px;
+    font-family: fantasy;
+    font-style: "bold";
+    font-weight: 120;
+  }
+  h1::before{
+    content: attr(data-text);
+    position: absolute;
+    top: 0em;
+    left: 0em;
+    color: #0a0f3aff;
+    z-index: -1;
+    transition: 0.2s;
+  }
+  h1:hover::before{
+    top: 0.04em;
+    left: 0.04em;
+  }
+  h1::after{
+    content: attr(data-text);
+    position: absolute;
+    color: transparent;
+    top: 0em;
+    left: 0em;
+    background-image: radial-gradient(rgba(248, 190, 55, 0.5) 0.0125em, transparent 0.0125em);
+    background-size: 8px 8px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px #efa300ff;
+    transition: 0.2s;
+  }
+  h1:hover::after{
+    top: -0.04em;
+    left: -0.04em;
+  }
+            
+  div { 
+    width: 60px;
+    height: 75px;
+    position:absolute;
+    top:0; bottom:0; left:0;right:0;
+    margin:auto;
+    overflow:hidden;
+    display: grid;
+    position: relative;
+    animation: mymove 4.9s linear infinite;
+  }
+              
+  @keyframes mymove {
+    0%{
+        transform:rotate(0deg)
+                  translate(0px)
+                  rotate(0deg);
+      
+      }
+    100%{
+        transform:rotate(360deg)
+                  translate(-455px)
+                  rotate(-360deg);
+    }
+    from {left: -250px;}
+    to {left: -250px;}
+  }
+  </style>
+</body>
+</html>

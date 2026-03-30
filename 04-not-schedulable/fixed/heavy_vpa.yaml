@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heavy-app
+  namespace: java-html-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heavy-app
+  template:
+    metadata:
+      labels:
+        app: heavy-app
+    spec:
+      containers:
+        - name: heavy-app
+          image: nginx
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: heavy-app-vpa
+  spec:
+    targetRef:
+      apiVersion: "apps/v1"
+      kind: Deployment
+      name: heavy-app
+    updatePolicy:
+      updateMode: "Recreate"  

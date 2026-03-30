@@ -1,0 +1,26 @@
+# broken/resources.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heavy-app
+  namespace: java-html-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heavy-app
+  template:
+    metadata:
+      labels:
+        app: heavy-app
+    spec:
+      containers:
+        - name: heavy-app
+          image: nginx
+          resources:
+            requests:
+              cpu: "4000m"
+              memory: "8Gi"
+            limits:
+              cpu: "4000m"
+              memory: "8Gi"

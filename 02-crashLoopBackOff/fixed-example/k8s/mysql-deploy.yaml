@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spells-db
+  namespace: student-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+
+      containers:
+      - name: mysql
+        image: spells-db:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3306
+          name: mysql
+
+        envFrom:
+        - secretRef:
+            name: spells-db-secret
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "512Mi"
+          limits:
+            cpu: "500m"
+            memory: "1Gi"
